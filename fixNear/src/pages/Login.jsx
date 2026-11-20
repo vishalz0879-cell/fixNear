@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { useNavigate,Link } from 'react-router'
 
 function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error,setError]=useState('')
+  const navigate=useNavigate()
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -17,6 +19,7 @@ function Login() {
     }
     setError('')
     console.log({ email, password })
+    navigate('/dashboard')
   }
 
   return (
@@ -56,6 +59,12 @@ function Login() {
           Login
         </button>
         {error &&<p className='mt-3 text-sm text-red-600'>{error}</p>}
+        <p className="mt-4 text-center text-sm text-gray-600">
+            Don't have an account?{' '}
+            <Link to="/signup" className="text-purple-600 hover:underline">
+                Sign up
+            </Link>
+        </p>
       </form>
     </section>
   )
