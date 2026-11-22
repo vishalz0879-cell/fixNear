@@ -1,15 +1,15 @@
 import ServiceCard from './ServiceCard'
+import { useState, useEffect } from 'react'
 
-const services = [
-  { id: 1, title: 'Electrician', icon: 'fa-bolt' },
-  { id: 2, title: 'Plumber', icon: 'fa-faucet' },
-  { id: 3, title: 'AC Repair', icon: 'fa-snowflake' },
-  { id: 4, title: 'Cleaning', icon: 'fa-broom' },
-  {id: 5,  title: 'Carpenter',icon:'fa-hammer'},
-  {id:6,title:'Painter',icon:'fa-paint-roller'},
-]
 
 function Services() {
+  const [services, setServices] = useState([])
+
+  useEffect(() => {
+    fetch('http://localhost:5000/api/services')
+      .then((res) => res.json())
+      .then((data) => setServices(data))
+  }, [])
   return (
     <section id="services" className="px-6 py-16">
       <div className="mx-auto max-w-5xl">
