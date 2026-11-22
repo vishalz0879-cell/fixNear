@@ -20,7 +20,7 @@ function Services() {
         <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
           {services.map((service) => (
             <ServiceCard
-              key={service.id}
+              key={service._id}
               icon={service.icon}
               title={service.title}
             />

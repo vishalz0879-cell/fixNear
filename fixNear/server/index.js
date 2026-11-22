@@ -37,6 +37,78 @@ app.get('/api/services', async (req, res) => {
   }
 })
 
+//add services to data base
+app.post('/api/services', async (req, res) => {
+  try {
+    const newService = new Service({
+      title: req.body.title,
+      icon: req.body.icon
+    })
+
+    const savedService = await newService.save()
+
+    res.status(201).json(savedService)
+
+  } catch (error) {
+    res.status(500).json({ message: error.message })
+  }
+})
+
+//Update route
+app.put('/api/services/:id', async (req, res) => {
+  try {
+    const updatedService = await Service.findByIdAndUpdate(
+      req.params.id,
+      {
+        title: req.body.title,
+        icon: req.body.icon
+      },
+      { new: true, runValidators: true }
+    )
+
+    if (!updatedService) {
+      return res.status(404).json({
+        message: 'Service not found'
+      })
+    }
+
+    res.json(updatedService)
+
+  } catch (error) {
+    res.status(500).json({
+      message: error.message
+    })
+  }
+})
+
+//delete route
+
+app.delete('/api/services/:id', async (req, res) => {
+  try {
+    const deletedService = await Service.findByIdAndDelete(
+      req.params.id
+    )
+
+    if (!deletedService) {
+      return res.status(404).json({
+        message: 'Service not found'
+      })
+    }
+
+    res.json({
+      message: 'Service deleted successfully',
+      deletedService
+    })
+
+  } catch (error) {
+    res.status(500).json({
+      message: error.message
+    })
+  }
+})
+
+
+
 // Start server after database connection
 const startServer = async () => {
   await connectDB()
